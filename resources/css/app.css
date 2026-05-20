@@ -1,0 +1,72 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Theme variables - Catppuccin Mocha (dark) and Latte (light) */
+:root {
+    --bg: #1e1e2e;
+    --text: #cdd6f4;
+    --subtext: #a6adc8;
+    --overlay: #313244;
+    --surface: #45475a;
+    --pink: #f5c2e7;
+    --green: #a6e3a1;
+    --red: #f38ba8;
+    --blue: #89b4fa;
+    --peach: #fab387;
+    --caret: #f5c2e7;
+}
+
+.light {
+    --bg: #eff1f5;
+    --text: #4c4f69;
+    --subtext: #5c5f77;
+    --overlay: #ccd0da;
+    --surface: #bcc0cc;
+    --pink: #8839ef;
+    --green: #40a02b;
+    --red: #d20f39;
+    --blue: #1e66f5;
+    --peach: #fe640b;
+    --caret: #8839ef;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Hide number input spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+/* Selection color */
+::selection {
+    background-color: var(--pink);
+    color: var(--bg);
+}
+
+/* Dynamic user-customizable colors */
+:root {
+    --color-correct: #a6e3a1;
+    --color-incorrect: #f38ba8;
+}
+
+.char-correct { color: var(--color-correct); }
+.char-incorrect { color: var(--color-incorrect); }
