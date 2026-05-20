@@ -1,58 +1,171 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# RelaxType
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Una aplicación web clon de **Monkeytype** para practicar mecanografía a velocidad, construida con **Laravel 13** + **Vue 3 SPA**.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Descripción
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+RelaxType es un test de velocidad de escritura minimalista con feedback en tiempo real. Evalúa tu velocidad (WPM), precisión y consistencia mientras escribes palabras en **inglés** o **español**, con modos de tiempo cronometrado y modo zen.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Características
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- **Motor de escritura 100% cliente** — Sin requests al servidor mientras escribes. Reactividad inmediata.
+- **Dos idiomas:** Inglés y Español, con más de 500 palabras cada uno.
+- **Modos de juego:**
+  - `15s`, `30s`, `60s`, `120s` predefinidos
+  - `Custom` (cualquier valor entre 1 y 3600 segundos)
+  - `Zen` — sin límite de tiempo, práctica continua
+- **Estadísticas en vivo:** WPM, WPM bruto, precisión durante la prueba.
+- **Animaciones sutiles:** Bounce en aciertos, shake en errores (desactivables).
+- **Tema oscuro/claro:** Catppuccin Mocha (dark) y Latte (light).
+- **Colores personalizables:** Selector de color para caracteres correctos e incorrectos.
+- **Detector de teclado:** Detecta layout QWERTY, DVORAK, AZERTY, COLEMAK y factor de forma ANSI/ISO.
+- **Widget multimedia:** Integración con Media Session API (YouTube/Spotify) — muestra el tema reproduciéndose y permite pausar, reanudar y saltar.
+- **Historial de pruebas:** Los resultados se guardan en SQLite y se pueden consultar vía API.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Tech Stack
 
-## Agentic Development
+| Capa             | Tecnología                                                       |
+|------------------|------------------------------------------------------------------|
+| Backend          | Laravel 13 (PHP 8.5), SQLite, Sanctum API                        |
+| Frontend         | Vue 3 (Composition API, `<script setup>`), Vue Router, Pinia     |
+| Build            | Vite 8, Tailwind CSS 4                                           |
+| Tipografía       | Instrument Sans (interfaz), JetBrains Mono (área de escritura)   |
+| APIs externas    | Media Session API (detección de reproducción multimedia)         |
+| Persistencia     | SQLite (historial), localStorage (configuración de usuario)      |
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+---
 
-```bash
-composer require laravel/boost --dev
+## Estructura del proyecto
 
-php artisan boost:install
+```
+RelaxType/
+├── app/
+│   ├── Http/Controllers/Api/
+│   │   ├── TypingTestController.php       # CRUD de intentos de escritura
+│   │   └── UserSettingsController.php     # Gestión de preferencias de usuario
+│   └── Models/
+│       ├── TypingTest.php                 # Modelo de intento de escritura
+│       ├── UserSetting.php                # Preferencias del usuario
+│       └── User.php                       # Modelo de usuario (Sanctum + relaciones)
+├── database/migrations/
+│   ├── 0001_01_01_000000_create_users_table.php
+│   ├── 2026_05_20_000001_create_typing_tests_table.php
+│   └── 2026_05_20_000002_create_user_settings_table.php
+├── resources/
+│   ├── css/app.css                        # Tema Catppuccin + variables CSS
+│   ├── views/app.blade.php                # Shell SPA
+│   └── js/
+│       ├── app.js                         # Entry point Vue 3
+│       ├── layouts/AppLayout.vue          # Layout principal
+│       ├── router/index.js                # / y /settings
+│       ├── stores/settings.js             # Pinia store + persistencia localStorage
+│       ├── composables/
+│       │   ├── useTypingEngine.js         # Máquina de estados del motor de escritura
+│       │   ├── useTimer.js                # Temporizador (countdown + zen)
+│       │   ├── useKeyboardLayout.js       # Detección del layout del teclado
+│       │   └── useMediaSession.js         # Widget de integración multimedia
+│       ├── components/
+│       │   ├── TypeArea.vue               # Área principal de escritura
+│       │   ├── Timer.vue                  # Visualización del temporizador
+│       │   ├── StatsBar.vue               # WPM, precisión, raw actuales
+│       │   ├── ResultsPanel.vue           # Modal de resultados al finalizar
+│       │   ├── ModeSelector.vue           # Selector de modo/tiempo
+│       │   ├── LanguageToggle.vue         # EN / ES
+│       │   ├── KeyboardLayout.vue         # Indicador de layout del teclado
+│       │   └── MediaWidget.vue            # Controles multimedia
+│       ├── views/
+│       │   ├── HomeView.vue               # Página principal de mecanografía
+│       │   └── SettingsView.vue           # Página de configuración
+│       └── words/
+│           ├── en.json                    # +500 palabras en inglés
+│           └── es.json                    # +500 palabras en español
+├── routes/
+│   ├── web.php                            # Catch-all para SPA
+│   └── api.php                            # Endpoints protegidos con Sanctum
+├── package.json
+├── composer.json
+└── vite.config.js
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+## Lógica del motor de escritura
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+El motor (`useTypingEngine.js`) funciona 100% del lado del cliente:
 
-## Code of Conduct
+1. **Generación de palabras:** Selecciona 200 palabras aleatorias del banco de palabras del idioma activo.
+2. **Captura de teclas:** El input está oculto (`opacity-0`) pero siempre enfocado. Un `<div>` translúcido captura los clics para reenfocarlo.
+3. **Eventos:**
+   - `keydown` → maneja **Espacio** (avanza palabra) y **Backspace** (revierte carácter).
+   - `input` → maneja caracteres regulares, compara contra el carácter esperado y marca `correct` / `incorrect`.
+4. **Estados de carácter:** Cada carácter en el array plano `charStates` tiene un estado: `pending` → `correct` | `incorrect` | `missed`.
+5. **Avance de palabra:** Al presionar Espacio se marcan como `missed` los caracteres pendientes de la palabra actual y se incrementa `wordIndex`.
+6. **Finalización:** Cuando el tiempo se acaba (temporizador) o se llega al final de las palabras, se calculan las estadísticas: WPM neto, WPM bruto, precisión, duración.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+## Instalación
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Requisitos
 
-## License
+- PHP 8.3+
+- Composer
+- Node.js 20+
+- npm
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Pasos
+
+```bash
+# 1. Clonar el repositorio
+git clone https://github.com/tu-usuario/relaxtype.git
+cd relaxtype
+
+# 2. Instalar dependencias de PHP
+composer install
+
+# 3. Configurar entorno
+cp .env.example .env
+php artisan key:generate
+
+# 4. Configurar base de datos (SQLite por defecto)
+touch database/database.sqlite
+php artisan migrate
+
+# 5. Instalar dependencias de Node
+npm install
+
+# 6. Compilar assets
+npm run build
+
+# 7. Iniciar servidor de desarrollo
+php artisan serve
+# En otra terminal:
+npm run dev    # HMR de Vite
+```
+
+La aplicación estará disponible en `http://localhost:8000`.
+
+---
+
+## API endpoints
+
+| Método | Endpoint              | Auth       | Descripción                      |
+|--------|-----------------------|------------|----------------------------------|
+| GET    | `/api/user`           | Sanctum    | Usuario autenticado              |
+| GET    | `/api/settings`       | Sanctum    | Preferencias del usuario         |
+| PUT    | `/api/settings`       | Sanctum    | Actualizar preferencias          |
+| POST   | `/api/typing-tests`   | Sanctum    | Guardar intento (autenticado)    |
+| GET    | `/api/typing-tests`   | Sanctum    | Historial de intentos            |
+| POST   | `/api/typing-tests/guest` | Público | Guardar intento (invitado)       |
+
+---
+
+## Licencia
+
+MIT
