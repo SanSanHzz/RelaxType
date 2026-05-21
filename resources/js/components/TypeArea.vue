@@ -4,8 +4,9 @@
          @click="focusInput">
 
         <div ref="wordsContainer"
-             class="text-2xl leading-relaxed tracking-wide font-mono h-32 overflow-hidden pointer-events-none"
-             :class="{ 'mb-6': !isFinished }">
+             class="text-2xl leading-relaxed tracking-wide h-32 overflow-hidden pointer-events-none"
+             :class="{ 'mb-6': !isFinished }"
+             :style="{ fontFamily: store.wordsFontFamily }">
             <span v-for="(word, wIdx) in words" :key="wIdx"
                   class="mr-3 inline-block"
                   :class="wordClass(wIdx)">

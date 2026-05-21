@@ -42,6 +42,9 @@
                 press any key to restart
             </p>
         </div>
+
+        <!-- Media player -->
+        <MediaWidget />
     </div>
 
     <!-- Results overlay -->
@@ -63,6 +66,7 @@ import StatsBar from '@/components/StatsBar.vue'
 import KeyboardLayout from '@/components/KeyboardLayout.vue'
 import ModeSelector from '@/components/ModeSelector.vue'
 import LanguageToggle from '@/components/LanguageToggle.vue'
+import MediaWidget from '@/components/MediaWidget.vue'
 import ResultsPanel from '@/components/ResultsPanel.vue'
 
 const store = useSettingsStore()

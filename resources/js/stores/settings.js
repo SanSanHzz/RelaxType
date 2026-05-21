@@ -12,9 +12,12 @@ export const useSettingsStore = defineStore('settings', () => {
     const fontSize = ref('medium')
     const correctColor = ref('#a6e3a1')
     const incorrectColor = ref('#f38ba8')
+    const backgroundColor = ref('')
+    const timerColor = ref('#f5c2e7')
+    const wordsFontFamily = ref('JetBrains Mono, Fira Code, ui-monospace, monospace')
 
     const persist = () => {
-        const state = { theme, language, mode, modeValue, animationsEnabled, showKeyboardLayout, soundEnabled, fontSize, correctColor, incorrectColor }
+        const state = { theme, language, mode, modeValue, animationsEnabled, showKeyboardLayout, soundEnabled, fontSize, correctColor, incorrectColor, backgroundColor, timerColor, wordsFontFamily }
         for (const [key, val] of Object.entries(state)) {
             localStorage.setItem(`relaxtype_${key}`, JSON.stringify(val.value))
         }
@@ -42,12 +45,18 @@ export const useSettingsStore = defineStore('settings', () => {
             if (cc) correctColor.value = JSON.parse(cc)
             const ic = localStorage.getItem('relaxtype_incorrectColor')
             if (ic) incorrectColor.value = JSON.parse(ic)
+            const bg = localStorage.getItem('relaxtype_backgroundColor')
+            if (bg) backgroundColor.value = JSON.parse(bg)
+            const tc = localStorage.getItem('relaxtype_timerColor')
+            if (tc) timerColor.value = JSON.parse(tc)
+            const wff = localStorage.getItem('relaxtype_wordsFontFamily')
+            if (wff) wordsFontFamily.value = JSON.parse(wff)
         } catch {
             // defaults are fine
         }
     }
 
-    watch([theme, language, mode, modeValue, animationsEnabled, showKeyboardLayout, soundEnabled, fontSize, correctColor, incorrectColor], persist, { deep: true })
+    watch([theme, language, mode, modeValue, animationsEnabled, showKeyboardLayout, soundEnabled, fontSize, correctColor, incorrectColor, backgroundColor, timerColor, wordsFontFamily], persist, { deep: true })
 
-    return { theme, language, mode, modeValue, animationsEnabled, showKeyboardLayout, soundEnabled, fontSize, correctColor, incorrectColor, load, persist }
+    return { theme, language, mode, modeValue, animationsEnabled, showKeyboardLayout, soundEnabled, fontSize, correctColor, incorrectColor, backgroundColor, timerColor, wordsFontFamily, load, persist }
 })

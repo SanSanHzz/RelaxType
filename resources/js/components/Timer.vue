@@ -1,7 +1,7 @@
 <template>
     <div class="text-center">
         <div class="text-6xl font-mono font-light tracking-wider"
-             :class="timeRemaining <= 5 && timeRemaining > 0 ? 'text-[#f38ba8]' : ''">
+             :style="{ color: timerColor }">
             {{ display }}
         </div>
     </div>
@@ -13,6 +13,11 @@ import { computed } from 'vue'
 const props = defineProps({
     timeRemaining: { type: Number, default: 0 },
     mode: { type: String, default: 'time' },
+})
+
+const timerColor = computed(() => {
+    if (props.timeRemaining > 0 && props.timeRemaining <= 5) return '#f38ba8'
+    return 'var(--color-timer)'
 })
 
 const display = computed(() => {

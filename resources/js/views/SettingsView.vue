@@ -105,6 +105,55 @@
                 <input type="color" v-model="store.incorrectColor"
                        class="w-10 h-10 rounded-lg border-0 cursor-pointer bg-transparent p-0" />
             </div>
+
+            <!-- Background color -->
+            <div class="flex items-center justify-between py-3 border-b"
+                 :class="store.theme === 'dark' ? 'border-[#313244]' : 'border-[#ccd0da]'">
+                <div>
+                    <div class="font-medium">background color</div>
+                    <div class="text-sm opacity-50 mt-0.5">custom background (overrides theme)</div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <input type="color" v-model="store.backgroundColor"
+                           class="w-10 h-10 rounded-lg border-0 cursor-pointer bg-transparent p-0" />
+                    <button v-if="store.backgroundColor"
+                            @click="store.backgroundColor = ''"
+                            class="text-xs opacity-40 hover:opacity-100 transition-opacity">
+                        reset
+                    </button>
+                </div>
+            </div>
+
+            <!-- Timer color -->
+            <div class="flex items-center justify-between py-3 border-b"
+                 :class="store.theme === 'dark' ? 'border-[#313244]' : 'border-[#ccd0da]'">
+                <div>
+                    <div class="font-medium">timer color</div>
+                    <div class="text-sm opacity-50 mt-0.5">color of the countdown timer</div>
+                </div>
+                <input type="color" v-model="store.timerColor"
+                       class="w-10 h-10 rounded-lg border-0 cursor-pointer bg-transparent p-0" />
+            </div>
+
+            <!-- Words font family -->
+            <div class="flex items-center justify-between py-3 border-b"
+                 :class="store.theme === 'dark' ? 'border-[#313244]' : 'border-[#ccd0da]'">
+                <div>
+                    <div class="font-medium">words font</div>
+                    <div class="text-sm opacity-50 mt-0.5">font family for the typing area</div>
+                </div>
+                <select v-model="store.wordsFontFamily"
+                        class="px-3 py-1.5 rounded-lg text-sm bg-transparent border outline-none max-w-48
+                               focus:border-[#f5c2e7]"
+                        :class="store.theme === 'dark' ? 'border-[#45475a]' : 'border-[#ccd0da]'">
+                    <option value="JetBrains Mono, Fira Code, ui-monospace, monospace">JetBrains Mono</option>
+                    <option value="Fira Code, ui-monospace, monospace">Fira Code</option>
+                    <option value="Cascadia Code, ui-monospace, monospace">Cascadia Code</option>
+                    <option value="'Instrument Sans', ui-sans-serif, sans-serif">Instrument Sans</option>
+                    <option value="ui-monospace, monospace">Default Monospace</option>
+                    <option value="ui-sans-serif, sans-serif">System Sans</option>
+                </select>
+            </div>
         </div>
 
         <div class="mt-10 text-center">
